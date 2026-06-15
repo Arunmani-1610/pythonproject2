@@ -1,0 +1,121 @@
+# Product Requirements Document (PRD)
+
+## Project Title
+
+Basic Keylogger Detector
+
+## Project Overview
+
+The Basic Keylogger Detector is a web-based application developed using HTML, CSS, and JavaScript. The application allows users to enter process or application names and checks whether they contain suspicious keywords commonly associated with keyloggers or spyware. The tool is designed for educational purposes and demonstrates basic threat detection using rule-based analysis.
+
+## Problem Statement
+
+Many users are unaware of potentially malicious software running on their systems. This project provides a simple way to identify suspicious process names based on predefined security rules.
+
+## Objectives
+
+* Detect suspicious process names using keyword matching.
+* Provide immediate feedback to the user.
+* Demonstrate basic cybersecurity concepts.
+* Create a simple and user-friendly web interface.
+
+## Scope
+
+### In Scope
+
+* User input of process names.
+* Detection using predefined suspicious keywords.
+* Display of scan results.
+* Threat count summary.
+
+### Out of Scope
+
+* Real-time system monitoring.
+* Actual malware detection.
+* Process termination.
+* Machine learning analysis.
+
+## Functional Requirements
+
+### FR1: Process Input
+
+The user shall be able to enter one or more process names.
+
+### FR2: Scan Function
+
+The system shall scan the entered process names when the user clicks the "Scan" button.
+
+### FR3: Threat Detection
+
+The system shall compare process names against a predefined list of suspicious keywords such as:
+
+* keylogger
+* logger
+* spyware
+* spy
+* hook
+
+### FR4: Result Display
+
+The system shall display:
+
+* Safe processes
+* Suspicious processes
+* Threat count
+
+### FR5: Clear Function
+
+The user shall be able to clear the input and results.
+
+## Non-Functional Requirements
+
+* Simple and responsive interface.
+* Fast scanning response.
+* Compatible with modern web browsers.
+* Easy to understand for beginners.
+
+## User Interface Requirements
+
+### Input Area
+
+* Text area for entering process names.
+
+### Buttons
+
+* Scan
+* Clear
+
+### Output Area
+
+* Safe process messages.
+* Threat detection alerts.
+* Total threats found.
+
+## Sample Input
+
+chrome.exe
+explorer.exe
+keylogger.exe
+notepad.exe
+
+## Sample Output
+
+Safe: chrome.exe
+
+Safe: explorer.exe
+
+Threat: keylogger.exe
+
+Safe: notepad.exe
+
+Total Threats Found: 1
+
+## Technology Stack
+
+* HTML
+* CSS
+* JavaScript
+
+## Expected Outcome
+
+The application will successfully identify process names containing suspicious keywords and display a security status report to the user.

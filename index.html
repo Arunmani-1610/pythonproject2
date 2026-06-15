@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basic Keylogger Detector</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+
+    <header>
+      <div class="logo">🔍</div>
+      <h1>Keylogger Detector</h1>
+      <p class="subtitle">Enter process names to check for suspicious activity</p>
+    </header>
+
+    <main>
+
+      <!-- Input Section -->
+      <section class="input-section">
+        <label for="processInput">Process Names</label>
+        <textarea
+          id="processInput"
+          placeholder="Enter process names separated by spaces or new lines&#10;e.g. chrome.exe keylogger.exe notepad.exe"
+          rows="5"
+        ></textarea>
+        <p class="hint">💡 Separate multiple processes with spaces or press Enter between each one.</p>
+        <div class="button-group">
+          <button id="scanBtn" class="btn btn-scan" onclick="scanProcesses()">
+            <span>🔎 Scan</span>
+          </button>
+          <button id="clearBtn" class="btn btn-clear" onclick="clearAll()">
+            <span>🗑️ Clear</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Results Section -->
+      <section class="results-section" id="resultsSection" style="display:none;">
+
+        <div class="summary-bar">
+          <div class="summary-item safe-summary">
+            <span class="summary-icon">✅</span>
+            <div>
+              <div class="summary-count" id="safeCount">0</div>
+              <div class="summary-label">Safe</div>
+            </div>
+          </div>
+          <div class="summary-item threat-summary">
+            <span class="summary-icon">⚠️</span>
+            <div>
+              <div class="summary-count" id="threatCount">0</div>
+              <div class="summary-label">Threats</div>
+            </div>
+          </div>
+          <div class="summary-item total-summary">
+            <span class="summary-icon">📋</span>
+            <div>
+              <div class="summary-count" id="totalCount">0</div>
+              <div class="summary-label">Total</div>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="results-title">Scan Results</h2>
+        <div id="resultsList" class="results-list"></div>
+
+        <div class="threat-banner" id="threatBanner" style="display:none;">
+          <span>🚨</span>
+          <span id="threatBannerText"></span>
+        </div>
+        <div class="safe-banner" id="safeBanner" style="display:none;">
+          <span>🛡️</span>
+          <span>All processes appear safe. No threats detected.</span>
+        </div>
+
+      </section>
+
+    </main>
+
+    <footer>
+      <p>⚠️ This tool is for <strong>educational purposes only</strong>. It uses keyword-based analysis and does not perform real malware detection.</p>
+    </footer>
+
+  </div>
+
+  <script src="detector.js"></script>
+</body>
+</html>
